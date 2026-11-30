@@ -2,16 +2,13 @@
      Chips de filtro por tipo (se reutilizan en móvil y PC)
      ============================================================ -->
 <ng-template #chipsTpl>
-  <button
-    *ngFor="let t of tiposFiltro; trackBy: trackByTipo"
-    (click)="setFiltro(t.valor)"
+  <button *ngFor="let t of tiposFiltro; trackBy: trackByTipo" (click)="setFiltro(t.valor)"
     class="flex-shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition active:scale-95"
     [ngClass]="
       filtroTipo === t.valor
         ? 'bg-primary-500 text-white shadow'
         : 'bg-card text-black ring-1 ring-black/10 hover:bg-primary-500/10 dark:text-white dark:ring-white/10'
-    "
-  >
+    ">
     {{ t.etiqueta }}
     <span class="ml-1 tabular-nums opacity-70">{{ t.total }}</span>
   </button>
@@ -27,24 +24,18 @@
       <!-- Modo selección -->
       <ng-container *ngIf="modoSeleccion; else barraNormal">
         <div class="flex min-w-0 items-center gap-1">
-          <button
-            (click)="cancelarSeleccion()"
-            aria-label="Cancelar selección"
-            class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full active:bg-gray-200/40"
-          >
+          <button (click)="cancelarSeleccion()" aria-label="Cancelar selección"
+            class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full active:bg-gray-200/40">
             <mat-icon>close</mat-icon>
           </button>
           <h2 class="truncate text-lg font-semibold">{{ seleccion.size }} seleccionado(s)</h2>
         </div>
 
-        <button
-          (click)="toggleTodosVisibles()"
-          aria-label="Seleccionar todos los visibles"
-          class="flex h-10 flex-shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-primary-500 active:bg-primary-500/10"
-        >
+        <button (click)="toggleTodosVisibles()" aria-label="Seleccionar todos los visibles"
+          class="flex h-10 flex-shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-primary-500 active:bg-primary-500/10">
           <mat-icon class="!h-5 !w-5 !text-xl">{{
             todosSeleccionados ? 'deselect' : 'select_all'
-          }}</mat-icon>
+            }}</mat-icon>
           {{ todosSeleccionados ? 'Ninguno' : 'Todos' }}
         </button>
       </ng-container>
@@ -54,29 +45,20 @@
         <h2 class="min-w-0 truncate text-lg font-semibold">Corrección de acabado</h2>
 
         <div class="flex flex-shrink-0 items-center gap-2">
-          <button
-            (click)="abrirEscanerCamara()"
-            aria-label="Escanear con la cámara"
-            class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary-500 shadow transition active:scale-95"
-          >
+          <button (click)="abrirEscanerCamara()" aria-label="Escanear con la cámara"
+            class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary-500 shadow transition active:scale-95">
             <mat-icon svgIcon="heroicons_outline:qr-code" class="!text-white"></mat-icon>
           </button>
 
-          <button
-            (click)="toggleTodosVisibles()"
-            [disabled]="seleccionables.length === 0"
+          <button (click)="toggleTodosVisibles()" [disabled]="seleccionables.length === 0"
             aria-label="Seleccionar todos"
-            class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary-500 shadow transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
-          >
+            class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary-500 shadow transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-40">
             <mat-icon class="!text-white">select_all</mat-icon>
           </button>
 
-          <button
-            (click)="limpiarHistorial()"
-            [disabled]="historial.length === 0"
+          <button (click)="limpiarHistorial()" [disabled]="historial.length === 0"
             aria-label="Limpiar lista (no borra de la BD)"
-            class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary-500 shadow transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
-          >
+            class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary-500 shadow transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-40">
             <mat-icon class="!text-white">delete_sweep</mat-icon>
           </button>
         </div>
@@ -90,59 +72,31 @@
       <div class="flex items-center gap-2">
         <!-- Captura manual: OP + No. de rollo -->
         <div
-          class="bg-card flex items-center gap-1 rounded-full pl-3 pr-1 shadow ring-1 ring-black/10 dark:ring-white/10"
-        >
-          <mat-icon class="!h-5 !w-5 flex-shrink-0 !text-xl text-gray-500 dark:text-gray-300"
-            >keyboard</mat-icon
-          >
-          <input
-            #opInputPc
-            type="text"
-            maxlength="30"
-            autocomplete="off"
-            placeholder="OP"
-            (keydown)="$event.stopPropagation()"
-            (keydown.enter)="piezaInputPc.focus()"
-            class="w-28 bg-transparent px-2 py-2 font-mono text-sm uppercase text-black outline-none placeholder:font-sans placeholder:normal-case placeholder:text-gray-400 dark:text-white"
-          />
+          class="bg-card flex items-center gap-1 rounded-full pl-3 pr-1 shadow ring-1 ring-black/10 dark:ring-white/10">
+          <mat-icon class="!h-5 !w-5 flex-shrink-0 !text-xl text-gray-500 dark:text-gray-300">keyboard</mat-icon>
+          <input #opInputPc type="text" maxlength="30" autocomplete="off" placeholder="OP"
+            (keydown)="$event.stopPropagation()" (keydown.enter)="piezaInputPc.focus()"
+            class="w-28 bg-transparent px-2 py-2 font-mono text-sm uppercase text-black outline-none placeholder:font-sans placeholder:normal-case placeholder:text-gray-400 dark:text-white" />
           <span class="h-5 w-px bg-gray-300 dark:bg-white/20"></span>
-          <input
-            #piezaInputPc
-            type="text"
-            inputmode="text"
-            maxlength="200"
-            autocomplete="off"
+          <input #piezaInputPc type="text" inputmode="text" maxlength="200" autocomplete="off"
             placeholder="Rollos: 1,4,7 · 1-10 · vacío = toda la OP"
             matTooltip="Sin OP: ID del rollo. Con OP: no. de rollo, lista (1,4,7) o rango (1-10). Vacío: todos los de la OP"
-            (keydown)="$event.stopPropagation()"
-            (keydown.enter)="buscarManual(opInputPc, piezaInputPc)"
-            class="w-72 bg-transparent px-2 py-2 font-mono text-sm text-black outline-none placeholder:font-sans placeholder:text-gray-400 dark:text-white"
-          />
-          <button
-            (click)="buscarManual(opInputPc, piezaInputPc)"
-            aria-label="Buscar rollo"
-            matTooltip="Buscar rollo"
-            class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary-500 shadow transition active:scale-95"
-          >
+            (keydown)="$event.stopPropagation()" (keydown.enter)="buscarManual(opInputPc, piezaInputPc)"
+            class="w-72 bg-transparent px-2 py-2 font-mono text-sm text-black outline-none placeholder:font-sans placeholder:text-gray-400 dark:text-white" />
+          <button (click)="buscarManual(opInputPc, piezaInputPc)" aria-label="Buscar rollo" matTooltip="Buscar rollo"
+            class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary-500 shadow transition active:scale-95">
             <mat-icon class="!h-4 !w-4 !text-base !text-white">search</mat-icon>
           </button>
         </div>
 
         <!-- Escáner -->
         <button mat-icon-button (click)="abrirEscanerCamara()" matTooltip="Escanear con la cámara">
-          <mat-icon
-            svgIcon="heroicons_outline:qr-code"
-            class="text-black dark:text-white"
-          ></mat-icon>
+          <mat-icon svgIcon="heroicons_outline:qr-code" class="text-black dark:text-white"></mat-icon>
         </button>
 
         <!-- Limpiar lista (no toca la BD) -->
-        <button
-          mat-stroked-button
-          [disabled]="historial.length === 0"
-          (click)="limpiarHistorial()"
-          matTooltip="Vacía la tabla. No borra nada de la base de datos"
-        >
+        <button mat-stroked-button [disabled]="historial.length === 0" (click)="limpiarHistorial()"
+          matTooltip="Vacía la tabla. No borra nada de la base de datos">
           <mat-icon class="mr-1 !h-5 !w-5 !text-xl">delete_sweep</mat-icon>
           Limpiar lista
         </button>
@@ -151,50 +105,29 @@
 
     <!-- ===== Captura manual (solo móvil): OP + No. de rollo ===== -->
     <div
-      class="bg-card flex flex-shrink-0 items-center gap-2 rounded-2xl p-2 shadow ring-1 ring-black/5 sm:hidden dark:ring-white/10"
-    >
+      class="bg-card flex flex-shrink-0 items-center gap-2 rounded-2xl p-2 shadow ring-1 ring-black/5 sm:hidden dark:ring-white/10">
       <mat-icon class="ml-2 flex-shrink-0 text-gray-500 dark:text-gray-300">keyboard</mat-icon>
 
-      <input
-        #opInputMovil
-        type="text"
-        maxlength="30"
-        autocomplete="off"
-        placeholder="OP"
-        (keydown)="$event.stopPropagation()"
-        (keydown.enter)="piezaInputMovil.focus()"
-        class="w-24 min-w-0 bg-transparent px-2 py-2 font-mono text-base uppercase text-black outline-none placeholder:font-sans placeholder:normal-case placeholder:text-gray-400 dark:text-white"
-      />
+      <input #opInputMovil type="text" maxlength="30" autocomplete="off" placeholder="OP"
+        (keydown)="$event.stopPropagation()" (keydown.enter)="piezaInputMovil.focus()"
+        class="w-24 min-w-0 bg-transparent px-2 py-2 font-mono text-base uppercase text-black outline-none placeholder:font-sans placeholder:normal-case placeholder:text-gray-400 dark:text-white" />
 
-      <input
-        #piezaInputMovil
-        type="text"
-        inputmode="text"
-        maxlength="200"
-        autocomplete="off"
-        placeholder="Rollos (1,4,7 · vacío = todos)"
-        (keydown)="$event.stopPropagation()"
+      <input #piezaInputMovil type="text" inputmode="text" maxlength="200" autocomplete="off"
+        placeholder="Rollos (1,4,7 · vacío = todos)" (keydown)="$event.stopPropagation()"
         (keydown.enter)="buscarManual(opInputMovil, piezaInputMovil)"
-        class="min-w-0 flex-1 border-l border-gray-300 bg-transparent px-2 py-2 font-mono text-base text-black outline-none placeholder:font-sans placeholder:text-gray-400 dark:border-white/20 dark:text-white"
-      />
+        class="min-w-0 flex-1 border-l border-gray-300 bg-transparent px-2 py-2 font-mono text-base text-black outline-none placeholder:font-sans placeholder:text-gray-400 dark:border-white/20 dark:text-white" />
 
-      <button
-        (click)="buscarManual(opInputMovil, piezaInputMovil)"
-        aria-label="Buscar rollo"
-        class="flex h-10 flex-shrink-0 items-center gap-1.5 rounded-full bg-primary-500 px-4 text-sm font-medium text-white shadow transition active:scale-95"
-      >
+      <button (click)="buscarManual(opInputMovil, piezaInputMovil)" aria-label="Buscar rollo"
+        class="flex h-10 flex-shrink-0 items-center gap-1.5 rounded-full bg-primary-500 px-4 text-sm font-medium text-white shadow transition active:scale-95">
         <mat-icon class="!h-5 !w-5 !text-xl !text-white">search</mat-icon>
       </button>
     </div>
 
     <!-- ===== Resumen de errores ===== -->
-    <div
-      *ngIf="totalError > 0"
-      class="flex min-w-0 flex-shrink-0 items-center gap-3 rounded-2xl bg-red-50 p-3 shadow ring-1 ring-red-200 sm:max-w-xs dark:bg-red-900/20 dark:ring-red-800"
-    >
+    <div *ngIf="totalError > 0"
+      class="flex min-w-0 flex-shrink-0 items-center gap-3 rounded-2xl bg-red-50 p-3 shadow ring-1 ring-red-200 sm:max-w-xs dark:bg-red-900/20 dark:ring-red-800">
       <span
-        class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-300"
-      >
+        class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-300">
         <mat-icon class="!h-5 !w-5 !text-xl">warning_amber</mat-icon>
       </span>
       <div class="flex min-w-0 items-baseline gap-2 leading-tight">
@@ -206,11 +139,9 @@
     </div>
 
     <!-- ===== Filtro por tipo (móvil: scroll horizontal, sin amontonar) ===== -->
-    <div
-      *ngIf="tiposFiltro.length > 0"
+    <div *ngIf="tiposFiltro.length > 0"
       class="-mx-4 flex flex-shrink-0 items-center gap-2 overflow-x-auto px-4 pb-1 sm:hidden"
-      style="scrollbar-width: none"
-    >
+      style="scrollbar-width: none">
       <ng-container *ngTemplateOutlet="chipsTpl"></ng-container>
     </div>
   </div>
@@ -220,18 +151,16 @@
        ============================================================ -->
   <div class="flex min-h-0 flex-1 flex-col px-4 sm:px-6">
     <!-- Aviso del último escaneo -->
-    <div
-      *ngIf="ultimoFeedbackCamara as fb"
+    <div *ngIf="ultimoFeedbackCamara as fb"
       class="mb-3 flex flex-shrink-0 items-center gap-2.5 rounded-xl border-l-4 px-3 py-2.5 text-xs shadow-sm sm:text-sm"
       [ngClass]="
         fb.ok
           ? 'border-green-500 bg-green-50 text-green-800 dark:bg-green-900/20 dark:text-green-300'
           : 'border-red-500 bg-red-50 text-red-800 dark:bg-red-900/20 dark:text-red-300'
-      "
-    >
+      ">
       <mat-icon class="!h-5 !w-5 flex-shrink-0 !text-xl">{{
         fb.ok ? 'check_circle' : 'error_outline'
-      }}</mat-icon>
+        }}</mat-icon>
 
       <span class="min-w-0 break-all">
         <span class="font-mono font-semibold">{{ fb.codigo }}</span> · {{ fb.mensaje }}
@@ -244,69 +173,46 @@
     <div class="flex min-h-0 flex-1 flex-col sm:hidden">
       <div
         class="max-h-[60dvh] min-h-[12rem] flex-1 space-y-2.5 overflow-y-auto overflow-x-hidden overscroll-contain pb-2"
-        [ngClass]="{ '!pb-28': modoSeleccion }"
-      >
-        <div
-          *ngFor="let item of visibles; trackBy: trackById"
-          (pointerdown)="onPressStart(item)"
-          (pointerup)="onPressEnd()"
-          (pointerleave)="onPressEnd()"
-          (pointercancel)="onPressEnd()"
-          (contextmenu)="$event.preventDefault()"
-          (click)="onTapMovil(item)"
-          style="-webkit-touch-callout: none"
+        [ngClass]="{ '!pb-28': modoSeleccion }">
+        <div *ngFor="let item of visibles; trackBy: trackById" (pointerdown)="onPressStart(item)"
+          (pointerup)="onPressEnd()" (pointerleave)="onPressEnd()" (pointercancel)="onPressEnd()"
+          (contextmenu)="$event.preventDefault()" (click)="onTapMovil(item)" style="-webkit-touch-callout: none"
           class="bg-card flex min-h-[64px] cursor-pointer select-none items-center gap-3 rounded-2xl p-3 shadow ring-1 ring-black/5 transition dark:ring-white/10"
           [ngClass]="{
             'ring-red-300 dark:ring-red-800': item.estado === 'error' && !seleccion.has(item.id),
             'bg-primary-500/10 !ring-2 !ring-primary-500': seleccion.has(item.id),
-          }"
-        >
+          }">
           <!-- Estado -->
-          <span
-            class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full"
-            [ngClass]="{
+          <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full" [ngClass]="{
               'bg-green-50 text-green-600 dark:bg-green-900/30 dark:text-green-300':
                 item.estado === 'ok',
               'bg-red-50 text-red-600 dark:bg-red-900/30 dark:text-red-300':
                 item.estado === 'error',
               'bg-blue-50 text-blue-600 dark:bg-blue-900/30 dark:text-blue-300':
                 item.estado === 'enviando',
-            }"
-          >
-            <mat-icon
-              class="!h-5 !w-5 !text-xl"
-              [ngClass]="{ 'animate-spin': item.estado === 'enviando' }"
-              >{{
-                item.estado === 'ok' ? 'check' : item.estado === 'error' ? 'close' : 'sync'
-              }}</mat-icon
-            >
+            }">
+            <mat-icon class="!h-5 !w-5 !text-xl" [ngClass]="{ 'animate-spin': item.estado === 'enviando' }">{{
+              item.estado === 'ok' ? 'check' : item.estado === 'error' ? 'close' : 'sync'
+              }}</mat-icon>
           </span>
 
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-2">
-              <p
-                class="min-w-0 truncate font-mono text-sm font-semibold text-gray-900 dark:text-gray-100"
-              >
+              <p class="min-w-0 truncate font-mono text-sm font-semibold text-gray-900 dark:text-gray-100">
                 {{ item.rollo }}
               </p>
-              <span
-                *ngIf="item.estado === 'ok' && item.datos?.TIPO"
-                class="flex-shrink-0 rounded-md bg-accent-500 px-1.5 py-0.5 text-[10px] font-bold uppercase text-black dark:bg-primary-500/60 dark:text-white"
-              >
+              <span *ngIf="item.estado === 'ok' && item.datos?.TIPO"
+                class="flex-shrink-0 rounded-md bg-accent-500 px-1.5 py-0.5 text-[10px] font-bold uppercase text-black dark:bg-primary-500/60 dark:text-white">
                 {{ item.datos?.TIPO }}
               </span>
             </div>
 
-            <p
-              *ngIf="item.datos as d"
-              class="truncate text-xs font-medium text-gray-700 dark:text-gray-300"
-            >
+            <p *ngIf="item.datos as d" class="truncate text-xs font-medium text-gray-700 dark:text-gray-300">
               {{ d['ARTICULO'] }}
             </p>
 
             <p class="mt-0.5 truncate text-xs text-black dark:text-white">
-              <ng-container *ngIf="item.estado === 'ok'"
-                >OP {{ item.op }} · Pieza {{ item.pieza }} ·
+              <ng-container *ngIf="item.estado === 'ok'">OP {{ item.op }} · Pieza {{ item.pieza }} ·
               </ng-container>
               {{ item.fecha | date: 'HH:mm:ss' }}
             </p>
@@ -329,27 +235,20 @@
           </div>
 
           <!-- Indicador de selección -->
-          <span
-            *ngIf="modoSeleccion && item.estado !== 'enviando'"
-            class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border-2 transition"
-            [ngClass]="
+          <span *ngIf="modoSeleccion && item.estado !== 'enviando'"
+            class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border-2 transition" [ngClass]="
               seleccion.has(item.id)
                 ? 'border-primary-500 bg-primary-500 text-white'
                 : 'border-gray-400 text-transparent'
-            "
-          >
+            ">
             <mat-icon class="!h-4 !w-4 !text-base">check</mat-icon>
           </span>
         </div>
 
         <!-- Estado vacío -->
-        <div
-          *ngIf="historial.length === 0"
-          class="bg-card flex flex-col items-center justify-center gap-3 rounded-2xl px-6 py-14 text-center shadow ring-1 ring-black/5 dark:ring-white/10"
-        >
-          <span
-            class="flex h-16 w-16 items-center justify-center rounded-full bg-primary-500/10 text-primary-500"
-          >
+        <div *ngIf="historial.length === 0"
+          class="bg-card flex flex-col items-center justify-center gap-3 rounded-2xl px-6 py-14 text-center shadow ring-1 ring-black/5 dark:ring-white/10">
+          <span class="flex h-16 w-16 items-center justify-center rounded-full bg-primary-500/10 text-primary-500">
             <mat-icon class="!h-8 !w-8 !text-3xl">qr_code_scanner</mat-icon>
           </span>
           <p class="text-sm font-medium text-gray-600 dark:text-gray-300">
@@ -363,17 +262,14 @@
          VISTA TABLET / DESKTOP: tabla
          ========================================================== -->
     <div
-      class="bg-card mb-15 hidden min-h-0 flex-1 flex-col overflow-hidden rounded-2xl shadow ring-1 ring-black/5 sm:flex dark:ring-white/10"
-    >
+      class="bg-card mb-15 hidden min-h-0 flex-1 flex-col overflow-hidden rounded-2xl shadow ring-1 ring-black/5 sm:flex dark:ring-white/10">
       <!-- Barra superior de la tabla -->
       <div
-        class="flex flex-shrink-0 flex-wrap items-center justify-between gap-3 border-b border-gray-200 px-5 py-3 dark:border-white/10"
-      >
+        class="flex flex-shrink-0 flex-wrap items-center justify-between gap-3 border-b border-gray-200 px-5 py-3 dark:border-white/10">
         <div class="flex min-w-0 flex-wrap items-center gap-3">
           <h3 class="text-base font-semibold text-black dark:text-white">Historial de escaneos</h3>
           <span
-            class="rounded-full bg-accent-500 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-black dark:bg-primary-500/20 dark:text-white"
-          >
+            class="rounded-full bg-accent-500 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-black dark:bg-primary-500/20 dark:text-white">
             {{ historial.length }}
           </span>
 
@@ -390,21 +286,15 @@
             {{ seleccion.size }} seleccionado(s)
           </span>
 
-          <button
-            mat-stroked-button
-            (click)="quitarSeleccionados()"
-            matTooltip="Los quita de la tabla. No borra nada de la base de datos"
-          >
+          <button mat-stroked-button (click)="quitarSeleccionados()"
+            matTooltip="Los quita de la tabla. No borra nada de la base de datos">
             <mat-icon class="mr-1 !h-5 !w-5 !text-xl">playlist_remove</mat-icon>
             Quitar de la lista
           </button>
 
-          <button
-            (click)="pedirEliminarSeleccionados()"
-            [disabled]="seleccionadosOk.length === 0"
+          <button (click)="pedirEliminarSeleccionados()" [disabled]="seleccionadosOk.length === 0"
             matTooltip="Elimina estos rollos de la base de datos"
-            class="inline-flex h-9 items-center gap-1.5 rounded-full bg-red-600 px-4 text-sm font-medium text-white shadow transition hover:bg-red-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
-          >
+            class="inline-flex h-9 items-center gap-1.5 rounded-full bg-red-600 px-4 text-sm font-medium text-white shadow transition hover:bg-red-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40">
             <mat-icon class="!h-5 !w-5 !text-xl !text-white">delete</mat-icon>
             Eliminar de BD ({{ seleccionadosOk.length }})
           </button>
@@ -420,18 +310,11 @@
         <table class="w-full min-w-max border-separate border-spacing-0 text-sm">
           <thead>
             <tr
-              class="[&>th]:bg-card [&>th]:sticky [&>th]:top-0 [&>th]:z-10 [&>th]:whitespace-nowrap [&>th]:border-b [&>th]:border-gray-200 [&>th]:px-4 [&>th]:py-3 [&>th]:text-sm [&>th]:font-semibold [&>th]:text-black dark:[&>th]:border-white/10 dark:[&>th]:text-white"
-            >
+              class="[&>th]:bg-card [&>th]:sticky [&>th]:top-0 [&>th]:z-10 [&>th]:whitespace-nowrap [&>th]:border-b [&>th]:border-gray-200 [&>th]:px-4 [&>th]:py-3 [&>th]:text-sm [&>th]:font-semibold [&>th]:text-black dark:[&>th]:border-white/10 dark:[&>th]:text-white">
               <th class="w-10 !pl-5 !pr-0 text-left">
-                <input
-                  type="checkbox"
-                  class="h-4 w-4 cursor-pointer accent-primary-500"
-                  [checked]="todosSeleccionados"
-                  [indeterminate]="algunosSeleccionados && !todosSeleccionados"
-                  [disabled]="seleccionables.length === 0"
-                  (change)="toggleTodosVisibles()"
-                  matTooltip="Seleccionar todos los visibles"
-                />
+                <input type="checkbox" class="h-4 w-4 cursor-pointer accent-primary-500" [checked]="todosSeleccionados"
+                  [indeterminate]="algunosSeleccionados && !todosSeleccionados" [disabled]="seleccionables.length === 0"
+                  (change)="toggleTodosVisibles()" matTooltip="Seleccionar todos los visibles" />
               </th>
               <th class="text-left">ID</th>
               <th class="text-center">Pieza</th>
@@ -457,56 +340,38 @@
           <tbody>
             <ng-container *ngFor="let item of visibles; trackBy: trackById">
               <!-- ===== Fila con error / consultando ===== -->
-              <tr
-                *ngIf="item.estado !== 'ok'"
+              <tr *ngIf="item.estado !== 'ok'"
                 class="[&>td]:whitespace-nowrap [&>td]:border-b [&>td]:border-gray-100 [&>td]:px-4 [&>td]:py-3 dark:[&>td]:border-white/5"
                 [ngClass]="
                   item.estado === 'error'
                     ? 'bg-red-50 text-red-700 dark:bg-red-900/20 dark:text-red-300'
                     : 'bg-blue-50 text-blue-700 dark:bg-blue-900/20 dark:text-blue-300'
-                "
-              >
-                <td
-                  class="w-10 border-l-4 !pl-4 !pr-0"
-                  [ngClass]="item.estado === 'error' ? '!border-l-red-500' : '!border-l-blue-500'"
-                >
-                  <input
-                    *ngIf="item.estado !== 'enviando'"
-                    type="checkbox"
-                    class="h-4 w-4 cursor-pointer accent-primary-500"
-                    [checked]="seleccion.has(item.id)"
-                    (change)="toggleSeleccion(item)"
-                    (click)="$event.stopPropagation()"
-                  />
+                ">
+                <td class="w-10 border-l-4 !pl-4 !pr-0"
+                  [ngClass]="item.estado === 'error' ? '!border-l-red-500' : '!border-l-blue-500'">
+                  <input *ngIf="item.estado !== 'enviando'" type="checkbox"
+                    class="h-4 w-4 cursor-pointer accent-primary-500" [checked]="seleccion.has(item.id)"
+                    (change)="toggleSeleccion(item)" (click)="$event.stopPropagation()" />
                 </td>
                 <td class="font-mono font-semibold">{{ item.rollo }}</td>
                 <td colspan="12">
                   <span class="inline-flex items-center gap-2 font-medium">
-                    <mat-icon
-                      class="!h-4 !w-4 !text-base"
-                      [ngClass]="{ 'animate-spin': item.estado === 'enviando' }"
-                      >{{ item.estado === 'error' ? 'error_outline' : 'sync' }}</mat-icon
-                    >
+                    <mat-icon class="!h-4 !w-4 !text-base" [ngClass]="{ 'animate-spin': item.estado === 'enviando' }">{{
+                      item.estado === 'error' ? 'error_outline' : 'sync' }}</mat-icon>
                     {{ item.estado === 'error' ? item.mensaje : 'Consultando…' }}
                   </span>
                 </td>
                 <td class="text-center">
-                  <button
-                    (click)="quitar(item); $event.stopPropagation()"
-                    [disabled]="item.estado === 'enviando'"
+                  <button (click)="quitar(item); $event.stopPropagation()" [disabled]="item.estado === 'enviando'"
                     class="inline-flex h-8 w-8 items-center justify-center rounded-full transition hover:bg-black/10 disabled:opacity-40"
-                    matTooltip="Quitar de la lista"
-                  >
+                    matTooltip="Quitar de la lista">
                     <mat-icon class="!h-4 !w-4 !text-base">close</mat-icon>
                   </button>
                 </td>
               </tr>
 
               <!-- ===== Fila OK ===== -->
-              <tr
-                *ngIf="item.estado === 'ok'"
-                (click)="seleccionar(item)"
-                (dblclick)="editar(item)"
+              <tr *ngIf="item.estado === 'ok'" (click)="seleccionar(item)" (dblclick)="editar(item)"
                 class="group cursor-pointer tabular-nums transition-colors [&>td]:whitespace-nowrap [&>td]:border-b [&>td]:border-gray-100 [&>td]:px-4 [&>td]:py-3 dark:[&>td]:border-white/5"
                 [ngClass]="
                   seleccion.has(item.id)
@@ -514,24 +379,16 @@
                     : seleccionadoId === item.id
                       ? 'bg-primary-500/10 text-black dark:text-white'
                       : 'text-gray-800 odd:bg-transparent even:bg-black/[0.02] hover:bg-primary-500/10 dark:text-gray-100 dark:even:bg-white/[0.02]'
-                "
-              >
+                ">
                 <!-- Checkbox -->
-                <td
-                  class="w-10 border-l-4 !pl-4 !pr-0"
-                  [ngClass]="
+                <td class="w-10 border-l-4 !pl-4 !pr-0" [ngClass]="
                     seleccion.has(item.id) || seleccionadoId === item.id
                       ? '!border-l-primary-500'
                       : '!border-l-transparent'
-                  "
-                >
-                  <input
-                    type="checkbox"
-                    class="h-4 w-4 cursor-pointer accent-primary-500"
-                    [checked]="seleccion.has(item.id)"
-                    (change)="toggleSeleccion(item)"
-                    (click)="$event.stopPropagation()"
-                  />
+                  ">
+                  <input type="checkbox" class="h-4 w-4 cursor-pointer accent-primary-500"
+                    [checked]="seleccion.has(item.id)" (change)="toggleSeleccion(item)"
+                    (click)="$event.stopPropagation()" />
                 </td>
 
                 <td class="font-mono font-semibold tracking-tight">{{ item.rollo }}</td>
@@ -541,8 +398,7 @@
                 <!-- Tipo -->
                 <td class="text-center">
                   <span
-                    class="inline-flex items-center rounded-md bg-accent-500 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-black dark:bg-primary-500 dark:text-white"
-                  >
+                    class="inline-flex items-center rounded-md bg-accent-500 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-black dark:bg-primary-500 dark:text-white">
                     {{ item.datos?.TIPO ?? '—' }}
                   </span>
                 </td>
@@ -563,8 +419,7 @@
                 <!-- Tono -->
                 <td class="text-center">
                   <span
-                    class="inline-flex min-w-[2.5rem] items-center justify-center rounded-md bg-accent-500 px-2.5 py-1 text-xs font-bold text-black dark:bg-primary-500 dark:text-white"
-                  >
+                    class="inline-flex min-w-[2.5rem] items-center justify-center rounded-md bg-accent-500 px-2.5 py-1 text-xs font-bold text-black dark:bg-primary-500 dark:text-white">
                     {{ item.datos?.TONO ?? '—' }}
                   </span>
                 </td>
@@ -577,18 +432,14 @@
 
                 <!-- PL -->
                 <td class="text-center">
-                  <span
-                    class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+                  <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold"
                     [ngClass]="
                       item.datos?.PL
                         ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-300'
                         : 'bg-gray-100 text-gray-500 dark:bg-white/10 dark:text-gray-300'
-                    "
-                  >
-                    <span
-                      class="h-1.5 w-1.5 rounded-full"
-                      [ngClass]="item.datos?.PL ? 'bg-green-500' : 'bg-gray-400'"
-                    ></span>
+                    ">
+                    <span class="h-1.5 w-1.5 rounded-full"
+                      [ngClass]="item.datos?.PL ? 'bg-green-500' : 'bg-gray-400'"></span>
                     {{ item.datos?.PL ? 'SI' : 'NO' }}
                   </span>
                 </td>
@@ -596,23 +447,15 @@
                 <!-- Acciones -->
                 <td class="text-center">
                   <div class="flex items-center justify-end gap-2">
-                    <button
-                      (click)="editar(item); $event.stopPropagation()"
+                    <button (click)="editar(item); $event.stopPropagation()"
                       class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-accent-500/40 shadow-sm transition hover:bg-accent-500 dark:bg-primary-500/40 dark:hover:bg-primary-500"
-                      matTooltip="Editar rollo"
-                    >
-                      <mat-icon class="!h-4 !w-4 !text-base text-black dark:text-white"
-                        >edit</mat-icon
-                      >
+                      matTooltip="Editar rollo">
+                      <mat-icon class="!h-4 !w-4 !text-base text-black dark:text-white">edit</mat-icon>
                     </button>
-                    <button
-                      (click)="quitar(item); $event.stopPropagation()"
+                    <button (click)="quitar(item); $event.stopPropagation()"
                       class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-gray-500/20 shadow-sm transition hover:bg-gray-500/40"
-                      matTooltip="Quitar de la lista (no borra de la BD)"
-                    >
-                      <mat-icon class="!h-4 !w-4 !text-base text-black dark:text-white"
-                        >close</mat-icon
-                      >
+                      matTooltip="Quitar de la lista (no borra de la BD)">
+                      <mat-icon class="!h-4 !w-4 !text-base text-black dark:text-white">close</mat-icon>
                     </button>
                   </div>
                 </td>
@@ -623,12 +466,8 @@
             <tr *ngIf="historial.length === 0">
               <td colspan="15" class="px-3 py-20">
                 <div class="flex flex-col items-center justify-center gap-3 text-center">
-                  <span
-                    class="flex h-16 w-16 items-center justify-center rounded-full bg-primary-500/20"
-                  >
-                    <mat-icon class="!h-8 !w-8 !text-3xl text-black dark:text-white"
-                      >qr_code_scanner</mat-icon
-                    >
+                  <span class="flex h-16 w-16 items-center justify-center rounded-full bg-primary-500/20">
+                    <mat-icon class="!h-8 !w-8 !text-3xl text-black dark:text-white">qr_code_scanner</mat-icon>
                   </span>
                   <p class="text-sm font-medium text-black dark:text-white">
                     Escanea un rollo para empezar
@@ -646,23 +485,16 @@
 <!-- ============================================================
      Barra de acciones inferior (solo móvil, en modo selección)
      ============================================================ -->
-<div
-  *ngIf="modoSeleccion"
-  class="bg-card fixed inset-x-0 bottom-10 z-[60] flex items-center gap-3 border-t border-gray-200 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 shadow-2xl sm:hidden dark:border-white/10"
->
-  <button
-    (click)="quitarSeleccionados()"
-    class="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-gray-100 text-sm font-semibold text-black transition active:scale-95 dark:bg-white/10 dark:text-white"
-  >
+<div *ngIf="modoSeleccion"
+  class="bg-card fixed inset-x-0 bottom-10 z-[60] flex items-center gap-3 border-t border-gray-200 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 shadow-2xl sm:hidden dark:border-white/10">
+  <button (click)="quitarSeleccionados()"
+    class="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-gray-100 text-sm font-semibold text-black transition active:scale-95 dark:bg-white/10 dark:text-white">
     <mat-icon class="!h-5 !w-5 !text-xl">playlist_remove</mat-icon>
     Limpiar
   </button>
 
-  <button
-    (click)="pedirEliminarSeleccionados()"
-    [disabled]="seleccionadosOk.length === 0"
-    class="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-red-600 text-sm font-semibold text-white shadow transition active:scale-95 disabled:opacity-40"
-  >
+  <button (click)="pedirEliminarSeleccionados()" [disabled]="seleccionadosOk.length === 0"
+    class="flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-red-600 text-sm font-semibold text-white shadow transition active:scale-95 disabled:opacity-40">
     <mat-icon class="!h-5 !w-5 !text-xl !text-white">delete</mat-icon>
     Eliminar rollos ({{ seleccionadosOk.length }})
   </button>
@@ -671,19 +503,14 @@
 <!-- ============================================================
      Confirmación de borrado masivo en BD
      ============================================================ -->
-<div
-  *ngIf="confirmarEliminar"
+<div *ngIf="confirmarEliminar"
   class="fixed inset-0 z-[70] flex items-end justify-center bg-black/50 p-4 sm:items-center"
-  (click)="cancelarEliminar()"
->
-  <div
-    class="bg-card w-full max-w-md rounded-2xl p-5 shadow-2xl ring-1 ring-black/10 dark:ring-white/10"
-    (click)="$event.stopPropagation()"
-  >
+  (click)="cancelarEliminar()">
+  <div class="bg-card w-full max-w-md rounded-2xl p-5 shadow-2xl ring-1 ring-black/10 dark:ring-white/10"
+    (click)="$event.stopPropagation()">
     <div class="flex items-start gap-3">
       <span
-        class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-300"
-      >
+        class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-300">
         <mat-icon>delete_forever</mat-icon>
       </span>
       <div class="min-w-0">
@@ -697,30 +524,20 @@
     </div>
 
     <div class="mt-3 flex flex-wrap gap-1.5">
-      <span
-        *ngFor="let r of resumenEliminar"
-        class="rounded-full bg-accent-500 px-2.5 py-0.5 text-xs font-semibold text-black dark:bg-primary-500/50 dark:text-white"
-      >
+      <span *ngFor="let r of resumenEliminar"
+        class="rounded-full bg-accent-500 px-2.5 py-0.5 text-xs font-semibold text-black dark:bg-primary-500/50 dark:text-white">
         {{ r.tipo }} · {{ r.total }}
       </span>
     </div>
 
     <div class="mt-5 flex gap-3">
-      <button
-        (click)="cancelarEliminar()"
-        [disabled]="eliminando"
-        class="flex h-11 flex-1 items-center justify-center rounded-full bg-gray-100 text-sm font-semibold text-black transition active:scale-95 disabled:opacity-40 dark:bg-white/10 dark:text-white"
-      >
+      <button (click)="cancelarEliminar()" [disabled]="eliminando"
+        class="flex h-11 flex-1 items-center justify-center rounded-full bg-gray-100 text-sm font-semibold text-black transition active:scale-95 disabled:opacity-40 dark:bg-white/10 dark:text-white">
         Cancelar
       </button>
-      <button
-        (click)="confirmarEliminacion()"
-        [disabled]="eliminando"
-        class="flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-red-600 text-sm font-semibold text-white shadow transition hover:bg-red-700 active:scale-95 disabled:opacity-60"
-      >
-        <mat-icon *ngIf="eliminando" class="!h-5 !w-5 animate-spin !text-xl !text-white"
-          >sync</mat-icon
-        >
+      <button (click)="confirmarEliminacion()" [disabled]="eliminando"
+        class="flex h-11 flex-1 items-center justify-center gap-2 rounded-full bg-red-600 text-sm font-semibold text-white shadow transition hover:bg-red-700 active:scale-95 disabled:opacity-60">
+        <mat-icon *ngIf="eliminando" class="!h-5 !w-5 animate-spin !text-xl !text-white">sync</mat-icon>
         {{ eliminando ? 'Eliminando…' : 'Sí, eliminar' }}
       </button>
     </div>
@@ -728,24 +545,14 @@
 </div>
 
 @if (mostrarEscanerCamara) {
-  <app-modal-escaner-embarques
-    titulo="Escanear rollo"
-    [ultimoFeedback]="ultimoFeedbackCamara"
-    [totalEscaneados]="totalEscaneadosCamara"
-    (cerrar)="cerrarEscanerCamara()"
-    (codigoEscaneado)="onCodigoEscaneadoCamara($event)"
-  >
-  </app-modal-escaner-embarques>
+<app-modal-escaner-embarques titulo="Escanear rollo" [ultimoFeedback]="ultimoFeedbackCamara"
+  [totalEscaneados]="totalEscaneadosCamara" (cerrar)="cerrarEscanerCamara()"
+  (codigoEscaneado)="onCodigoEscaneadoCamara($event)">
+</app-modal-escaner-embarques>
 }
 
 @if (itemEditando) {
-  <app-modal-edit-ca
-    [item]="itemEditando"
-    [guardando]="guardando"
-    [eliminando]="eliminando"
-    (cerrar)="cerrarEdicion()"
-    (guardar)="guardarEdicion($event)"
-    (eliminar)="onEliminar($event)"
-  >
-  </app-modal-edit-ca>
+<app-modal-edit-ca [item]="itemEditando" [guardando]="guardando" [eliminando]="eliminando" (cerrar)="cerrarEdicion()"
+  (guardar)="guardarEdicion($event)" (eliminar)="onEliminar($event)">
+</app-modal-edit-ca>
 }

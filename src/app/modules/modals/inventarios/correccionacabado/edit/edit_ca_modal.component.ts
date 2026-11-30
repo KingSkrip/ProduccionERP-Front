@@ -260,14 +260,29 @@ export class ModalEditCAComponent implements OnInit {
 
   onTaraChange(v: number | null): void {
     this.tara = v;
-    this.sincronizarBruto();
+    this.recalcularNetoDesdeBruto();
   }
+
+  // onBrutoChange(v: number | null): void {
+  //   this.pesoBruto = v;
+  //   if (v == null) return;
+  //   const neto = r3(v - (this.tara ?? 0));
+  //   this.pesoNeto = neto;
+  //   const c = neto > 0 ? this.cantidadDesdeKg(neto) : null;
+  //   if (c != null) this.cantidad = r3(c);
+  // }
 
   onBrutoChange(v: number | null): void {
     this.pesoBruto = v;
-    if (v == null) return;
-    const neto = r3(v - (this.tara ?? 0));
+    this.recalcularNetoDesdeBruto();
+  }
+
+  private recalcularNetoDesdeBruto(): void {
+    if (this.pesoBruto == null || isNaN(this.pesoBruto)) return;
+  
+    const neto = r3(this.pesoBruto - (this.tara ?? 0));
     this.pesoNeto = neto;
+  
     const c = neto > 0 ? this.cantidadDesdeKg(neto) : null;
     if (c != null) this.cantidad = r3(c);
   }
