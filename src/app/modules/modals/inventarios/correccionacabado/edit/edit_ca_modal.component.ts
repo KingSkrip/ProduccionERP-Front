@@ -48,7 +48,7 @@ export class ModalEditCAComponent implements OnInit {
   pesoNeto: number | null = null;
   pesoBruto: number | null = null;
   unidad: UnidadCA = 'KGS';
-  readonly openSelect = signal<'unidad' | 'tipo' | null>(null); 
+  readonly openSelect = signal<'unidad' | 'tipo' | null>(null);
   readonly menuPos = signal<{ top: number; left: number; width: number }>({
     top: 0,
     left: 0,
@@ -86,6 +86,15 @@ export class ModalEditCAComponent implements OnInit {
 
   get bloqueado(): boolean {
     return this.eliminado || Number(this.item?.estatus) !== ESTATUS_EDITABLE;
+  }
+
+  get puedeEliminar(): boolean {
+    return (
+      !this.eliminado &&
+      [3, 4].includes(Number(this.item?.estatus)) &&
+      !this.eliminando &&
+      !this.guardando
+    );
   }
 
   private get rend1(): number {
@@ -159,16 +168,16 @@ export class ModalEditCAComponent implements OnInit {
   }
 
   pedirEliminar(): void {
-    if (this.bloqueado) return;
+    if (!this.puedeEliminar) return;
     this.confirmandoEliminar.set(true);
-  }
+  }  
 
   cancelarEliminar(): void {
     this.confirmandoEliminar.set(false);
   }
 
   onEliminar(): void {
-    if (this.eliminando || this.bloqueado) return;
+    if (!this.puedeEliminar) return;
     this.eliminar.emit(this.item.rollo);
   }
 
@@ -279,10 +288,10 @@ export class ModalEditCAComponent implements OnInit {
 
   private recalcularNetoDesdeBruto(): void {
     if (this.pesoBruto == null || isNaN(this.pesoBruto)) return;
-  
+
     const neto = r3(this.pesoBruto - (this.tara ?? 0));
     this.pesoNeto = neto;
-  
+
     const c = neto > 0 ? this.cantidadDesdeKg(neto) : null;
     if (c != null) this.cantidad = r3(c);
   }
@@ -328,8 +337,8 @@ export class ModalEditCAComponent implements OnInit {
 
 
   elegirTipo(cod: number, event: Event): void {
-  event.stopPropagation();
-  this.tipoSel = cod;
-  this.openSelect.set(null);
-}
+    event.stopPropagation();
+    this.tipoSel = cod;
+    this.openSelect.set(null);
+  }
 }
