@@ -14,7 +14,7 @@ import { ModalBackdropDirective } from 'app/shared/directives/modal-backdrop.dir
 import { map } from 'rxjs';
 
 const KG_POR_LB = 0.453592;
-const ESTATUS_EDITABLE = 3;
+const ESTATUS_EDITABLE = [3, 4];
 const DISMISS_THRESHOLD = 120;
 const r3 = (n: number): number => Math.round(n * 1000) / 1000;
 
@@ -84,9 +84,9 @@ export class ModalEditCAComponent implements OnInit {
   get eliminado(): boolean {
     return !!this.item?.eliminado;
   }
-
+  
   get bloqueado(): boolean {
-    return this.eliminado || Number(this.item?.estatus) !== ESTATUS_EDITABLE;
+    return this.eliminado || !ESTATUS_EDITABLE.includes(Number(this.item?.estatus));
   }
 
   get puedeEliminar(): boolean {
