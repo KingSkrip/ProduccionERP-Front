@@ -2,11 +2,12 @@ import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { slideUp } from 'app/shared/animations/mobile/slide-up.animation';
+import { ModalBackdropDirective } from 'app/shared/directives/modal-backdrop.directive';
 
 @Component({
   selector: 'app-modal-rollo-detalle',
   standalone: true,
-  imports: [CommonModule, MatIconModule],
+  imports: [CommonModule, MatIconModule, ModalBackdropDirective],
   templateUrl: './detalles-rollo-modal.component.html',
   animations: [slideUp],
 })

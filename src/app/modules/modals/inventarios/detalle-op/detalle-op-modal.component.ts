@@ -3,12 +3,13 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { OpGrupo } from 'app/modules/admin/Inventarios/inventarios.component';
 import { slideUp } from 'app/shared/animations/mobile/slide-up.animation';
+import { ModalBackdropDirective } from 'app/shared/directives/modal-backdrop.directive';
 
 
 @Component({
   selector: 'app-modal-detalle-op',
   standalone: true,
-  imports: [CommonModule, MatIconModule],
+  imports: [CommonModule, MatIconModule, ModalBackdropDirective],
   templateUrl: './detalle-op-modal.component.html',
   animations: [slideUp],
 })

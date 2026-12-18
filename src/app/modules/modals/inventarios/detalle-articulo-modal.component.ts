@@ -12,6 +12,7 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
 import { AlmacenExistencia } from 'app/modules/admin/Inventarios/types/inventario.type';
+import { ModalBackdropDirective } from 'app/shared/directives/modal-backdrop.directive';
 
 
 export const slideUp = trigger('slideUp', [
@@ -42,7 +43,7 @@ export interface DetalleArticuloModalData {
     selector: 'detalle-articulo-modal',
     templateUrl: './detalle-articulo-modal.component.html',
     standalone: true,
-    imports: [CommonModule, MatDialogModule, MatButtonModule, MatIconModule, MatTableModule],
+    imports: [CommonModule, MatDialogModule, MatButtonModule, MatIconModule, MatTableModule, ModalBackdropDirective],
     encapsulation: ViewEncapsulation.None,
     changeDetection: ChangeDetectionStrategy.OnPush,
     animations: [slideUp],

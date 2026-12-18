@@ -1,7 +1,7 @@
 <!-- Desktop -->
 <div
   class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 md:flex"
-  (click)="onOverlayClick()">
+  modalBackdrop>
 
   <div
     class="bg-card flex max-h-[90vh] w-full max-w-xs flex-col overflow-hidden rounded-2xl shadow-2xl"
@@ -57,7 +57,7 @@
 <!-- Móvil: bottom sheet -->
 <div
   class="fixed inset-0 z-50 flex items-end justify-center bg-black/50 md:hidden pb-9"
-  (click)="onOverlayClick()">
+  modalBackdrop>
   <div
     class="bg-card flex max-h-[92dvh] w-full max-w-md flex-col overflow-hidden rounded-t-3xl border border-gray-200 shadow-2xl"
     [class.select-none]="isDragging"

@@ -21,14 +21,6 @@
       </span>
     </div>
     }
-    <!-- Artículo -->
-    <div>
-      <label class="mb-1 block text-xs md:text-sm">Artículo</label>
-      <div
-        class="flex w-full items-center truncate rounded-2xl border border-gray-300 bg-gray-300 px-4 py-3 text-left text-sm text-black md:rounded-lg md:border-slate-300 md:bg-transparent md:px-3 md:py-2.5 dark:bg-gray-500 dark:text-white md:dark:bg-gray-700">
-        <span class="truncate">{{ item.articulo || '—' }}</span>
-      </div>
-    </div>
 
     <!-- Ancho / Peso / Rendimiento (solo lectura) -->
     <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -133,7 +125,7 @@
       <div>
         <label class="mb-1 block text-xs md:text-sm">Tara</label>
         <div class="relative">
-          <input type="number" inputmode="decimal" min="0" step="any" name="tara" [ngModel]="tara"
+          <input type="number" inputmode="decimal" min="0" step="0.1" name="tara" [ngModel]="tara"
             (ngModelChange)="onTaraChange($event)" (focus)="cerrarSelects()"
             class="flex w-full items-center rounded-2xl border border-gray-300 bg-gray-300 py-3 pl-4 pr-12 text-sm text-black outline-none transition-all focus:border-primary-500 focus:ring-1 focus:ring-primary-500 md:rounded-lg md:border-slate-300 md:bg-transparent md:py-2.5 md:pl-3 md:pr-10 md:focus:ring-2 dark:bg-gray-500 dark:text-white md:dark:bg-gray-700" />
           <span
@@ -231,7 +223,7 @@
 <!-- ============================================================
        Desktop
        ============================================================ -->
-<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" (click)="onOverlayClick($event)">
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" modalBackdrop>
   <div class="bg-card flex max-h-[85vh] w-full max-w-2xl flex-col rounded-2xl shadow-2xl"
     (click)="$event.stopPropagation()">
     <div
@@ -260,7 +252,7 @@
 <!-- ============================================================
        Móvil: bottom sheet
        ============================================================ -->
-<div class="fixed inset-0 z-50 flex items-end justify-center bg-black/70 pb-3" (click)="onOverlayClick($event)">
+<div class="fixed inset-0 z-50 flex items-end justify-center bg-black/70 pb-3" modalBackdrop>
   <div
     class="bg-card mb-3 flex max-h-[80dvh] w-full max-w-md flex-col overflow-hidden rounded-3xl border border-gray-400 shadow-2xl"
     [class.select-none]="isDragging" [style.transform]="dragTransform" [style.transition]="dragTransition"

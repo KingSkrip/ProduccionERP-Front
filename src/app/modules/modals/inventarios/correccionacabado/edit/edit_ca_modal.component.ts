@@ -10,6 +10,7 @@ import {
   UnidadCA,
 } from 'app/modules/admin/Inventarios/types/correccion acabado.type';
 import { slideUp } from 'app/shared/animations/mobile/slide-up.animation';
+import { ModalBackdropDirective } from 'app/shared/directives/modal-backdrop.directive';
 import { map } from 'rxjs';
 
 const KG_POR_LB = 0.453592;
@@ -30,7 +31,7 @@ export const TIPOS_CA: { cod: number; clave: string; etiqueta: string }[] = [
 @Component({
   selector: 'app-modal-edit-ca',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatIconModule],
+  imports: [CommonModule, FormsModule, MatIconModule, ModalBackdropDirective],
   templateUrl: './edit_ca_modal.component.html',
   animations: [slideUp],
 })
@@ -268,7 +269,7 @@ export class ModalEditCAComponent implements OnInit {
   }
 
   onTaraChange(v: number | null): void {
-    this.tara = v;
+    this.tara = v == null ? null : r3(v);
     this.recalcularNetoDesdeBruto();
   }
 

@@ -4,11 +4,12 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { slideUp } from 'app/shared/animations/mobile/slide-up.animation';
 import { LectorQrComponent } from 'app/shared/components/lector-qr/lector-qr.component';
+import { ModalBackdropDirective } from 'app/shared/directives/modal-backdrop.directive';
 
 @Component({
   selector: 'app-modal-escaner-qr',
   standalone: true,
-  imports: [CommonModule, MatIconModule, MatProgressSpinnerModule, LectorQrComponent],
+  imports: [CommonModule, MatIconModule, MatProgressSpinnerModule, LectorQrComponent, ModalBackdropDirective],
   templateUrl: './scanner-rollo-modal.component.html',
   animations: [slideUp],
 })
